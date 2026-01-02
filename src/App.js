@@ -1,25 +1,45 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import "./app.css";
+import List from "./List";
+import Input from "./Input";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+class App extends React.Component{
+
+  state={
+    tasks:['make coffee','go for jog','do coding'],
+    currInput:""
+  }
+
+  handleCurrInput =(value)=>{
+    this.setState({currInput:value})
+  }
+
+  handleTasks=()=>{
+    this.setState({
+    tasks:[...this.state.tasks,this.state.currInput],
+    currInput :""
+    })
+  }
+
+  deleteTask=(singleTask)=>{
+    let currTaskArr=this.state.tasks;
+    let filteredArray=currTaskArr.filter((element)=>{
+    return element!==singleTask;
+    })
+
+    this.setState({tasks:filteredArray});
+  }
+
+  render=()=>{
+    return (
+      <div>
+        
+        <Input handleCurrInput={this.handleCurrInput} handleTasks={this.handleTasks} currInput={this.state.currInput} />
+        <List tasks={this.state.tasks} deleteTask={this.deleteTask}/>
+        
+      </div>
+    );
+  }
+};
 
 export default App;
